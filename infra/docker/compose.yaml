@@ -1,0 +1,31 @@
+name: saigontrade
+
+services:
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MONGO_PORT:-27018}:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: saigontrade_admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Run npm run setup:local first}
+      MONGO_DB: ${MONGO_DB:-saigontrade}
+      MONGO_READ_PASSWORD: ${MONGO_READ_PASSWORD:?Missing MongoDB reader password}
+      MONGO_IMPORT_PASSWORD: ${MONGO_IMPORT_PASSWORD:?Missing MongoDB importer password}
+    volumes:
+      - event_data:/data/db
+      - type: bind
+        source: ./mongo/init.js
+        target: /docker-entrypoint-initdb.d/saigontrade.js
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  event_data:

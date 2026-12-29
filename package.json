@@ -1,0 +1,24 @@
+{
+  "name": "saigontrade",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "setup:local": "node private/config/setup-local.js",
+    "data:restore": "node private/data/restore-seed.js",
+    "data:generate": "node private/data/generate-events.js",
+    "data:import": "node private/database/mongo-import.js",
+    "data:watch": "node private/data/watch-events.js",
+    "db:up": "docker compose --env-file private/config/.env.local -f infra/docker/compose.yaml up -d --wait",
+    "db:status": "docker compose --env-file private/config/.env.local -f infra/docker/compose.yaml ps"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "~6.20.0",
+    "stream-json": "1.9.1"
+  }
+}

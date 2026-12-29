@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaigonTrade · Đăng nhập</title>
+<link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/login.css"><script src="/js/api.js" defer></script><script src="/js/login.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="/" class="brand" aria-label="SaigonTrade"><span class="mark">ST</span><span>Saigon<span class="red">Trade</span></span></a>
+</header>
+<main>
+  <section id="login" class="login" aria-labelledby="login-title">
+    <div class="login-art"><span class="eyebrow">SAIGONTRADE</span><h1>Bản đồ sự kiện<br>thương mại</h1><p>Khám phá các thị trường, sự kiện và doanh nghiệp tham gia trên cùng một bản đồ.</p></div>
+    <form id="login-form" method="post" action="/login">
+      <h2 id="login-title">Đăng nhập</h2><p>Dùng tài khoản Odoo của bạn để mở dashboard.</p>
+      <label id="database-label">Database Odoo<input name="database" autocomplete="off" required></label>
+      <label>Tài khoản<input name="login" autocomplete="username" required></label>
+      <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" role="alert" hidden></p>
+      <button class="primary" type="submit" disabled>Đăng nhập</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

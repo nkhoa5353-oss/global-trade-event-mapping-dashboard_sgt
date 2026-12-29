@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaigonTrade · Bản đồ sự kiện</title>
+<link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/style.css"><script src="/js/api.js" defer></script><script src="/js/globe.js" defer></script><script src="/js/event-data.js" defer></script><script src="/js/event-cache.js" defer></script><script src="/js/app.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="/" class="brand" aria-label="SaigonTrade"><span class="mark">ST</span><span>Saigon<span class="red">Trade</span></span></a>
+  <div id="account" class="account" hidden><span id="account-name"></span><button id="logout" type="button">Đăng xuất</button></div>
+</header>
+<main>
+  <p id="dashboard-status" role="status">Đang tải dashboard…</p>
+  <section id="dashboard" hidden>
+    <div class="heading"><div><span class="eyebrow red">DASHBOARD</span><h1>Bản đồ sự kiện thương mại</h1></div><span class="data-tag">Dữ liệu mẫu</span></div>
+    <nav class="tab-bar" aria-label="Các tab theo dõi"><div id="tabs" role="tablist" aria-label="Góc nhìn bản đồ"></div><button id="add-tab" type="button">＋ Tab mới</button></nav>
+    <div id="workspace" role="tabpanel" tabindex="0">
+      <div id="overview">
+      <section class="map-card" aria-labelledby="map-title">
+        <div class="card-top"><div><h2 id="map-title">Địa cầu tương tác</h2><p id="map-status" aria-live="polite"></p></div><button id="world-view" type="button">Toàn cầu</button></div>
+        <div class="map-stage" id="map-stage" tabindex="0" role="group" aria-label="Địa cầu. Kéo hoặc dùng phím mũi tên để xoay.">
+          <canvas id="earth" aria-hidden="true"></canvas>
+          <canvas id="map-lines" aria-hidden="true"></canvas>
+          <div id="markers" role="group" aria-label="Địa điểm có sự kiện"></div>
+          <div class="zoom" aria-label="Thu phóng bản đồ"><button id="zoom-in" aria-label="Phóng to">+</button><button id="zoom-out" aria-label="Thu nhỏ">−</button></div>
+        </div>
+        <div class="map-footer"><span><i></i> Điểm có sự kiện</span><span class="map-help">Cuộn để thu phóng · Kéo để xoay</span><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a></div>
+      </section>
+      <aside class="filters" aria-label="Bộ lọc sự kiện">
+        <section class="field field-place"><label for="place">Quốc gia và địa điểm</label><select id="place"></select></section>
+        <section class="field field-type"><label for="type">Loại sự kiện</label><select id="type"></select><div id="type-options" hidden></div></section>
+        <section class="field field-event"><label for="event">Sự kiện</label><select id="event"></select></section>
+        <section class="field field-company"><label for="company">Doanh nghiệp tham gia</label><select id="company"></select></section>
+        <section class="field detail"><h2 id="details-title">Chi tiết doanh nghiệp</h2><div id="details" role="region" aria-labelledby="details-title" aria-live="polite" tabindex="0"></div></section>
+      </aside>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

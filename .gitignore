@@ -1,0 +1,9 @@
+.env.local
+node_modules/
+private/data/runtime/
+.DS_Store
+._*
+private/data/source/events.json
+private/data/source/events.json.*.tmp
+private/data/source/events.json.tmp
+private/data/source/events.json.gz
